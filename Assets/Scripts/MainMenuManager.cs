@@ -37,6 +37,16 @@ public class MainMenuManager : MonoBehaviour
         nameInputField.ActivateInputField();
     }
 
+
+    // 게임 종료 버튼
+    public void QuitGame()
+    {
+        Debug.Log("게임 종료");
+
+        Application.Quit();
+    }
+
+
     // 이름 입력 완료
     public void StartGame()
     {
