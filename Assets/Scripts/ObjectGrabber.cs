@@ -4,6 +4,7 @@ using UnityEngine;
 public class ObjectGrabber : MonoBehaviour
 {
     private int heldSlotIndex = -1;
+
     [Header("카메라 설정")]
     public Camera playerCamera;
     public float grabDistance = 3f;
@@ -15,11 +16,14 @@ public class ObjectGrabber : MonoBehaviour
     private Rigidbody heldObject;
     private Rigidbody targetObject;
     private DisplayZone targetZone;
+    private SearchSpot targetSearchSpot;
 
     private bool originalUseGravity;
     private bool originalIsKinematic;
+
     [Header("가격 설정")]
     public DisplayPricePopup pricePopup;
+
     void Update()
     {
         if (playerCamera == null) return;
@@ -45,7 +49,15 @@ public class ObjectGrabber : MonoBehaviour
             return;
         }
 
-        // 아이템을 들고 있지 않을 때 F로 잡기
+        // 물건 찾기 장소에서 F를 누르면 랜덤 아이템 획득
+        if (targetSearchSpot != null &&
+            Input.GetKeyDown(KeyCode.F))
+        {
+            SearchItem();
+            return;
+        }
+
+        // 아이템을 바라보고 F를 누르면 잡기
         if (targetObject != null &&
             Input.GetKeyDown(KeyCode.F))
         {
@@ -57,6 +69,7 @@ public class ObjectGrabber : MonoBehaviour
     {
         targetObject = null;
         targetZone = null;
+        targetSearchSpot = null;
 
         Ray ray = playerCamera.ViewportPointToRay(
             new Vector3(0.5f, 0.5f, 0f)
@@ -95,7 +108,17 @@ public class ObjectGrabber : MonoBehaviour
                 continue;
             }
 
-            // 아이템을 들고 있지 않다면 잡을 대상 탐색
+            // 물건 찾기 장소 탐색
+            SearchSpot searchSpot =
+                hit.collider.GetComponentInParent<SearchSpot>();
+
+            if (searchSpot != null)
+            {
+                targetSearchSpot = searchSpot;
+                return;
+            }
+
+            // 아이템 잡기 대상 탐색
             Rigidbody rb = hit.collider.attachedRigidbody;
 
             if (rb != null && !rb.isKinematic)
@@ -104,6 +127,51 @@ public class ObjectGrabber : MonoBehaviour
                 return;
             }
         }
+    }
+
+    // 랜덤 아이템 생성 및 획득
+    void SearchItem()
+    {
+        if (targetSearchSpot == null)
+            return;
+
+        GameObject selectedItem =
+            targetSearchSpot.GetRandomItem();
+
+        if (selectedItem == null)
+            return;
+
+        Vector3 spawnPosition =
+            playerCamera.transform.position +
+            playerCamera.transform.forward * holdDistance;
+
+        GameObject spawnedItem = Instantiate(
+            selectedItem,
+            spawnPosition,
+            selectedItem.transform.rotation
+        );
+
+        Rigidbody rb = spawnedItem.GetComponent<Rigidbody>();
+
+        if (rb == null)
+        {
+            Debug.LogWarning(
+                selectedItem.name +
+                " 프리팹에 Rigidbody가 없습니다."
+            );
+
+            Destroy(spawnedItem);
+            return;
+        }
+
+        // 생성된 아이템 바로 잡기
+        GrabObject(rb);
+
+        targetObject = null;
+        targetZone = null;
+        targetSearchSpot = null;
+
+        Debug.Log("아이템 획득: " + selectedItem.name);
     }
 
     void LateUpdate()
@@ -132,7 +200,6 @@ public class ObjectGrabber : MonoBehaviour
         rb.angularVelocity = Vector3.zero;
     }
 
-
     void PlaceObject()
     {
         if (heldObject == null || targetZone == null)
@@ -151,7 +218,7 @@ public class ObjectGrabber : MonoBehaviour
             return;
         }
 
-        // 아이템을 해당 칸에 배치
+        // 아이템 배치
         rb.transform.SetPositionAndRotation(position, rotation);
 
         rb.velocity = Vector3.zero;
@@ -160,10 +227,9 @@ public class ObjectGrabber : MonoBehaviour
         rb.useGravity = false;
         rb.isKinematic = true;
 
-        // 해당 칸을 사용 중으로 표시
         zone.SetSlotOccupied(slotIndex, true);
 
-        // 진열 직후 가격 설정 팝업 열기
+        // 가격 설정 팝업
         if (pricePopup != null)
         {
             pricePopup.Open(rb.gameObject);
@@ -173,18 +239,19 @@ public class ObjectGrabber : MonoBehaviour
         heldObject = null;
         targetObject = null;
         targetZone = null;
+        targetSearchSpot = null;
         heldSlotIndex = -1;
 
         DisplayedItem displayedItem =
-             rb.GetComponent<DisplayedItem>();
+            rb.GetComponent<DisplayedItem>();
 
         if (displayedItem == null)
-            displayedItem = rb.gameObject.AddComponent<DisplayedItem>();
+            displayedItem =
+                rb.gameObject.AddComponent<DisplayedItem>();
 
         displayedItem.displayZone = zone;
         displayedItem.slotIndex = slotIndex;
     }
-
 
     void DropObject()
     {
@@ -198,6 +265,7 @@ public class ObjectGrabber : MonoBehaviour
         heldObject = null;
         targetObject = null;
         targetZone = null;
+        targetSearchSpot = null;
     }
 
     void OnGUI()
@@ -227,6 +295,10 @@ public class ObjectGrabber : MonoBehaviour
                 message = "[F] 진열하기";
             else
                 message = "[G] 버리기";
+        }
+        else if (targetSearchSpot != null)
+        {
+            message = "[F] 물건 찾기";
         }
         else if (targetObject != null)
         {

@@ -5,6 +5,7 @@ using TMPro;
 public class PlayerWallet : MonoBehaviour
 {
     public static PlayerWallet Instance { get; private set; }
+
     [Header("지갑 설정")]
     public int startingMoney = 0;
     public int money;
@@ -15,6 +16,12 @@ public class PlayerWallet : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        ResetWallet();
+    }
+
+    // 게임 시작 시 금액 초기화
+    public void ResetWallet()
+    {
         money = startingMoney;
         UpdateMoneyUI();
     }
@@ -26,7 +33,8 @@ public class PlayerWallet : MonoBehaviour
         money += amount;
         UpdateMoneyUI();
 
-        Debug.Log("판매 수익: " + amount + "원 / 현재 지갑: " + money + "원");
+        Debug.Log("판매 수익: " + amount +
+                  "원 / 현재 지갑: " + money + "원");
     }
 
     void UpdateMoneyUI()
