@@ -1,11 +1,12 @@
 
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 public class CustomerSpawner : MonoBehaviour
 {
     [Header("¼Õ´Ô ¼³Á¤")]
-    public GameObject customerPrefab;
+    public List<GameObject> customerPrefabs = new List<GameObject>();
     public Transform spawnPoint;
     public Transform exitPoint;
 
@@ -34,14 +35,24 @@ public class CustomerSpawner : MonoBehaviour
 
             yield return new WaitForSeconds(waitTime);
 
-            if (customerPrefab == null || spawnPoint == null)
+            if (customerPrefabs == null ||
+                customerPrefabs.Count == 0 ||
+                spawnPoint == null)
                 continue;
 
             if (currentCustomers >= maxCustomers)
                 continue;
 
+            // µî·ÏµÈ ÇÁ¸®ÆÕ Áß ·£´ý ¼±ÅÃ
+            GameObject selectedPrefab = customerPrefabs[
+                Random.Range(0, customerPrefabs.Count)
+            ];
+
+            if (selectedPrefab == null)
+                continue;
+
             GameObject customer = Instantiate(
-                customerPrefab,
+                selectedPrefab,
                 spawnPoint.position,
                 spawnPoint.rotation
             );

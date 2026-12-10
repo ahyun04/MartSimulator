@@ -76067,8 +76067,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -76093,7 +76093,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -226304,7 +226304,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 6.6327057}
+  m_AnchoredPosition: {x: 0, y: 6.6326904}
   m_SizeDelta: {x: 0, y: 89.5414}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1173049271
@@ -242363,8 +242363,8 @@ Transform:
   m_GameObject: {fileID: 1268705446}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -327.9158, y: 70.0556, z: 66.45}
-  m_LocalScale: {x: 2.7031364, y: 0.3112, z: 1}
+  m_LocalPosition: {x: -327.9158, y: 70.19, z: 66.45}
+  m_LocalScale: {x: 2.7031364, y: 0.50563776, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1954939950}
@@ -352570,7 +352570,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000076293945}
+  m_AnchoredPosition: {x: 0, y: 0.000061035156}
   m_SizeDelta: {x: 0, y: 0.00021362}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1806724160
@@ -379791,7 +379791,7 @@ Transform:
   m_GameObject: {fileID: 1954939949}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.458, y: 1.03, z: 0.22}
+  m_LocalPosition: {x: -0.398, y: 0.68, z: -0.274}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -400124,7 +400124,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97a31bb909aeb3d4bbd8e78752499684, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  customerPrefab: {fileID: 9092114130293331854, guid: 04ff468b402f2b846884ff68592ea0e0, type: 3}
+  customerPrefabs:
+  - {fileID: 6301704774186313470, guid: b5ceb4618c3b1be4eb5db6d507d3ec62, type: 3}
+  - {fileID: 3893111594381465055, guid: 6eb3e9260674d39459fdbdc80426012b, type: 3}
+  - {fileID: 2735655746555971204, guid: 3d9d6834f82e1674c8f930b95e45deb9, type: 3}
+  - {fileID: 1397197780686853854, guid: 4ff0a82815fdd254a91de760dca85515, type: 3}
+  - {fileID: 1179889968230409281, guid: 1484a92b5add5604d8c4beaf01af0fce, type: 3}
+  - {fileID: 4170312026423880652, guid: a6ca955a214f63a4c8dfbf041d91d399, type: 3}
+  - {fileID: 5030349353762660064, guid: 119d2c2c17033934997a007db15fea01, type: 3}
+  - {fileID: 8299693042256608796, guid: 6b9dc158fe84b6a428ff8d77f49c347e, type: 3}
   spawnPoint: {fileID: 1393889119}
   exitPoint: {fileID: 1859812110}
   minSpawnInterval: 5

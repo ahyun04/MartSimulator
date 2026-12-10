@@ -21,7 +21,7 @@ public class CustomerAI : MonoBehaviour
     private NavMeshAgent agent;
     private Transform exitPoint;
     private bool isShopping = false;
-
+    private CustomerRouletteUI rouletteUI;
     public void Initialize(Transform exit)
     {
         exitPoint = exit;
@@ -29,6 +29,7 @@ public class CustomerAI : MonoBehaviour
 
     void Start()
     {
+        rouletteUI = GetComponent<CustomerRouletteUI>();
         agent = GetComponent<NavMeshAgent>();
 
         if (agent == null)
@@ -95,10 +96,34 @@ public class CustomerAI : MonoBehaviour
 
             buyChance = Mathf.Clamp01(buyChance);
 
-            if (Random.value < buyChance)
+            // 룰렛을 돌려 구매 여부 결정
+            agent.isStopped = true;
+
+            bool purchased = false;
+
+            if (rouletteUI != null)
+            {
+                yield return StartCoroutine(
+                    rouletteUI.Spin(
+                        buyChance,
+                        result => purchased = result
+                    )
+                );
+            }
+            else
+            {
+                purchased = Random.value < buyChance;
+            }
+
+            if (item == null)
+                continue;
+
+            if (purchased)
             {
                 BuyItem(item);
             }
+
+            agent.isStopped = false;
 
             agent.isStopped = false;
         }
